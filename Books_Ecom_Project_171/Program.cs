@@ -1,4 +1,3 @@
-using Books_Ecom_Project_171.Services;
 using Books_Ecom_Project_171_DataAccess.Data;
 using Books_Ecom_Project_171_DataAccess.Repository;
 using Books_Ecom_Project_171_DataAccess.Repository.IRepository;
@@ -23,7 +22,6 @@ builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWrok>();
 builder.Services.AddScoped<IEmailSender, EmailSender>();
-builder.Services.AddTransient<ISmsSender, TwilioSmsSender>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -54,19 +52,6 @@ CREDENTIAL_REMOVED
 });
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-    var user = await userManager.FindByEmailAsync("aman@gmail.com");
-    if (user != null)
-    {
-        user.PhoneNumber = "+918988982889"; // your verified Twilio number
-        user.PhoneNumberConfirmed = true;
-        await userManager.UpdateAsync(user);
-        await userManager.SetTwoFactorEnabledAsync(user, true);
-    }
-}
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -82,8 +67,8 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthentication();   // ADD THIS
 app.UseAuthorization();
+app.UseAuthentication();
 
 app.MapStaticAssets();
 
