@@ -29,3 +29,39 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+
+
+
+
+
+.social-login-btn {
+    position: relative;
+    height: 48px;
+    background-color: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    color: #333;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.social-login-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #bdbdbd;
+    color: #222;
+}
+
+.social-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+}
+
+.social-login-btn span {
+    display: inline-block;
+}

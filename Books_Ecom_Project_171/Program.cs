@@ -30,6 +30,26 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = "/Identity/Account/Logout";
 });
 
+builder.Services.AddAuthentication().AddFacebook(options =>
+{
+CREDENTIAL_REMOVED
+CREDENTIAL_REMOVED
+});
+builder.Services.AddAuthentication().AddGoogle(options =>
+{
+CREDENTIAL_REMOVED
+CREDENTIAL_REMOVED
+});
+builder.Services.AddAuthentication().AddTwitter(options =>
+{
+CREDENTIAL_REMOVED
+CREDENTIAL_REMOVED
+});
+builder.Services.AddAuthentication().AddGitHub(options =>
+{
+CREDENTIAL_REMOVED
+CREDENTIAL_REMOVED
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

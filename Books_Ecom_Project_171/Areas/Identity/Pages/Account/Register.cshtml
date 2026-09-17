@@ -97,10 +97,39 @@
                     <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
                         <div>
                             <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
+@foreach (var provider in Model.ExternalLogins!)
+{
+    <button type="submit"
+            class="btn social-login-btn w-100 mb-3 bg-primary"
+            name="provider"
+            value="@provider.Name"
+            title="Continue with @provider.DisplayName">
+
+        @if (provider.Name == "Google")
+        {
+            <i class="fa-brands fa-google social-icon"></i>
+            <span>Continue with Google</span>
+        }
+        else if (provider.Name == "Facebook")
+        {
+            <i class="fa-brands fa-facebook-f social-icon"></i>
+            <span>Continue with Facebook</span>
+        }
+        else if (provider.Name == "Twitter")
+        {
+            <i class="fa-brands fa-x-twitter social-icon"></i>
+            <span>Continue with X</span>
+        }
+        else if (provider.Name == "GitHub")
+        {
+            <i class="fa-brands fa-github social-icon"></i>
+            <span>Continue with GitHub</span>
+        }
+
+    </button>
+}
+
+
                             </p>
                         </div>
                     </form>
