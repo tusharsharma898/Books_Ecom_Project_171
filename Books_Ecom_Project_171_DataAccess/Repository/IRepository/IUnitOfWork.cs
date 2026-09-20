@@ -12,6 +12,9 @@ namespace Books_Ecom_Project_171_DataAccess.Repository.IRepository
         IProductRepository Product { get; }
         ICompanyRepository Company { get; }
         IApplicationUserRepository ApplicationUser { get; }
+        IOrderHeaderRepository OrderHeader { get; }
+        IOrderDetailRepository OrderDetail { get; }
+        IShoppingCartRepository ShoppingCart { get; }
         void Save();
     }
 }

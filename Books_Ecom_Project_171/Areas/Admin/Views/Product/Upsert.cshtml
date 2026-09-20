@@ -81,7 +81,7 @@
                     {
                         <div class="row">
                             <div class="col">
-                                <button type="submit" class="btn btn-primary form-control">Save</button>
+                            <button type="submit" class="btn btn-primary form-control" onclick="return ValData()">Save</button>
                             </div>
                             <div class="col">
                             <a asp-action="Index" class="btn btn-danger form-control">Back To List</a>
@@ -98,3 +98,22 @@
         }
     </div>
 </div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.tiny.cloud/1/yceb7wqr2ps5v3vunieemb9syejgjl73j210uk6duakmo75e/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        function ValData(){
+        if(document.getElementById('uploadImage').value=="")
+        {
+        swal("Error","Please select product image !!","error");
+        return false;
+        }
+        return true;
+        }
+        tinymce.init({
+        selector:"textarea",
+        plugins:"lists",
+        menubar:"file edit format"
+        });
+    </script>
+}

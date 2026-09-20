@@ -158,7 +158,7 @@ public class RegisterModel : PageModel
                 {
                     user.PhoneNumberConfirmed = true; // NOTE: for real security, verify via SMS instead of trusting blindly
                     await _userManager.UpdateAsync(user);
-                    await _userManager.SetTwoFactorEnabledAsync(user, true);
+                    await _userManager.SetTwoFactorEnabledAsync(user, false);
                 }
 
                 //Create Role
@@ -194,6 +194,17 @@ public class RegisterModel : PageModel
                         await _userManager.AddToRoleAsync(user, Input.Role);
                     }
                 }
+                //var userId = await _userManager.GetUserIdAsync(user);
+                //var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+                //code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+                //var callbackUrl = Url.Page(
+                //    "/Account/ConfirmEmail",
+                //    pageHandler: null,
+                //    values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
+                //    protocol: Request.Scheme)!;
+
+                //await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
+                //    $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
                 if (_userManager.Options.SignIn.RequireConfirmedAccount)
                 {

@@ -13,11 +13,11 @@ namespace Books_Ecom_Project_171.Areas.Admin.Controllers
     public class ProductController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IWebHostEnvironment _IWebHostEnvironment;
+        private readonly IWebHostEnvironment _WebHostEnvironment;
         public ProductController(IUnitOfWork unitOfWork,IWebHostEnvironment webHostEnvironment)
         {
             _unitOfWork = unitOfWork;
-            _IWebHostEnvironment = webHostEnvironment;
+            _WebHostEnvironment = webHostEnvironment;
         }
         public IActionResult Index()
         {
@@ -40,7 +40,7 @@ namespace Books_Ecom_Project_171.Areas.Admin.Controllers
                     Value= ct.Id.ToString()
                 })
             };
-            if (id == 0) return View(productVM);
+            if (id == null) return View(productVM);
             productVM.Product = _unitOfWork.Product.Get(id.GetValueOrDefault());
             if (productVM.Product == null) return NotFound();
             return View(productVM);
@@ -50,7 +50,7 @@ namespace Books_Ecom_Project_171.Areas.Admin.Controllers
         {
             if(ModelState.IsValid)
             {
-                var webRootPath = _IWebHostEnvironment.WebRootPath;
+                var webRootPath = _WebHostEnvironment.WebRootPath;
                 var files = HttpContext.Request.Form.Files;
                 if(files.Count()>0)
                 {
@@ -117,6 +117,22 @@ namespace Books_Ecom_Project_171.Areas.Admin.Controllers
         public IActionResult GetAll()
         {
             return Json(new { data = _unitOfWork.Product.GetAll() });
+        }
+        [HttpDelete]
+        public IActionResult Delete(int id)
+        {
+            var productInDb = _unitOfWork.Product.Get(id);
+            if (productInDb == null)
+                return Json(new { success = false, message = "Not Able To Delete Data" });
+            var webRootPath = _WebHostEnvironment.WebRootPath;
+            var imagePath = Path.Combine(webRootPath, productInDb.ImageUrl.Trim('\\'));
+            if (System.IO.File.Exists(imagePath))
+            {
+                System.IO.File.Delete(imagePath);
+            }
+            _unitOfWork.Product.Remove(productInDb);
+            _unitOfWork.Save();
+            return Json(new { success = true, message = "Data Deleted Successfully!!!!" });
         }
         #endregion
     }
