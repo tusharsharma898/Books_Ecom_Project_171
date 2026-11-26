@@ -1,98 +1,83 @@
-﻿@model IEnumerable<Books_Ecom_Project_171_Models.Product>
-<table id="productTable"
-       class="display w-100">
+﻿@model Books_Ecom_Project_171_Models.ViewModel.ProductDisplayVM
 
-    <thead class="d-none">
-        <tr>
-            <th>Image</th>
-            <th>Title</th>
-            <th>Author</th>
-            <th>List Price</th>
-            <th>Price</th>
-            <th>Action</th>
-        </tr>
-    </thead>
+<section class="literary-home">
 
-    <tbody class="d-flex flex-wrap gap-3 justify-content-center">
+    <!-- Hero -->
+    <section class="book-hero">
+        <div class="hero-content">
+            <span class="hero-eyebrow">Welcome to Literary Lounge</span>
+            <h1>Discover a World of Books</h1>
+            <p>Find your next adventure, knowledge, and inspiration.</p>
+            <a href="#fiction-books" class="hero-btn">Browse the collection</a>
+        </div>
+    </section>
 
-        @foreach (var product in Model)
-        {
-            <tr class="d-flex flex-column border rounded p-2"
-                style="width: calc(25% - 12px);">
+    <!-- Listing -->
+    <section class="catalog-section" id="fiction-books">
 
-                <td class="border-0 p-1">
-                    <img src="@product.ImageUrl"
-                         class="img-fluid rounded w-100"
-                         style="height:300px; object-fit:contain;"
-                         alt="@product.Title" />
-                </td>
+        <div class="catalog-heading">
+            <span class="section-kicker">Your next great read</span>
+            <h2>Fiction<span>.</span></h2>
+            <p class="catalog-subtitle">Discover stories worth getting lost in.</p>
+        </div>
 
-                <!-- Title -->
-                <td class="border-0 p-1">
+        <div class="catalog-toolbar">
+            <span class="toolbar-label">Our collection</span>
+            <div id="bookSearchContainer"></div>
+        </div>
 
-                    <p class="mb-2 text-truncate">
-                        <b class="text-dark">
-                            @product.Title
-                        </b>
-                    </p>
+        <table id="productTable" class="display w-100">
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Sold</th>
+                    <th>List Price</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model.Product)
+                {
+                    var soldCount = Model.OrderDetails
+                        .Where(od => od.productId == product.Id)
+                        .Sum(od => od.Count);
 
-                </td>
+                    var discount = product.ListPrice > product.Price100 && product.ListPrice > 0
+                        ? (int)Math.Round((1 - (double)product.Price100 / (double)product.ListPrice) * 100)
+                        : 0;
 
-              
-                <td class="border-0 p-1">
+                    <tr>
+                        <td>
+                            <div class="book-image-wrap">
+                                @if (discount > 0)
+                                {
+                                    <span class="book-badge">Save @discount%</span>
+                                }
+                                <img src="@product.ImageUrl" class="book-cover"
+                                     alt="Cover of @product.Title" loading="lazy" />
+                            </div>
+                        </td>
+                        <td><div class="book-title">@product.Title</div></td>
+                        <td><div class="book-author">by @product.Author</div></td>
+                        <td><span class="sold-count">@soldCount sold</span></td>
+                        <td><span class="old-price">$@product.ListPrice.ToString("0.00")</span></td>
+                        <td><span class="current-price">$@product.Price100.ToString("0.00")</span></td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@product.Id" class="book-details-btn">
+                                View details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
 
-                    <p class="text-primary mb-2">
-                        by <b>@product.Author</b>
-                    </p>
-
-                </td>
-
-           
-                <td class="border-0 p-1">
-
-                    <p class="mb-2">
-                        List Price:
-                        <strike>
-                            <b>
-                                $@product.ListPrice.ToString("0.00")
-                            </b>
-                        </strike>
-                    </p>
-
-                </td>
-
-                <td class="border-0 p-1">
-
-                    <p class="text-danger mb-2">
-                        As low as:
-                        <b>
-                            $@product.Price100.ToString("0.00")
-                        </b>
-                    </p>
-
-                </td>
-                <td class="border-0 p-1 mt-auto">
-
-                    <a asp-action="Details"
-                       asp-route-id="@product.Id"
-                       class="btn btn-primary w-100">
-
-                        Details
-
-                    </a>
-
-                </td>
-
-            </tr>
-        }
-
-    </tbody>
-
-</table>
-
+    </section>
+</section>
 
 @section Scripts {
-
-    <script src="~/js/home.js"></script>
-
+    <script src="~/js/home.js" asp-append-version="true"></script>
 }

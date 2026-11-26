@@ -6,3 +6,11 @@
 
 <h1>@ViewData["Title"]</h1>
 <partial name="_StatusMessage" model="Model.StatusMessage" />
+<div class="row">
+    <div class="col-8">
+        <h3 class="text-primary">Email Confirmed Successfully now you can countinue shopping</h3>
+    </div>
+    <div class="col-4">
+        <a asp-area="Customer" asp-controller="Cart" asp-action="Index" class="btn btn-primary form-control">Back To Cart</a>
+    </div>
+</div>

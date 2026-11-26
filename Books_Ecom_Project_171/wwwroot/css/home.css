@@ -1,0 +1,580 @@
+﻿/* Add to your layout <head>:
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+*/
+
+.literary-home {
+    --ink: #2b1d16;
+    --wine: #5a1f2b;
+    --wine-deep: #3f1520;
+    --brass: #b08a4a;
+    --brass-soft: #e7d6b0;
+    --paper: #f6efe2;
+    --paper-deep: #ece1cd;
+    --card: #fffdf8;
+    --line: #dccfb6;
+    --muted: #7a6a5c;
+    --sage: #4f6b4a;
+    --serif-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --serif-body: "Lora", Georgia, serif;
+    width: 100%;
+    padding: 24px 0 70px;
+    color: var(--ink);
+    font-family: var(--serif-body);
+}
+
+    .literary-home *, .literary-home *::before, .literary-home *::after {
+        box-sizing: border-box;
+    }
+
+    .literary-home a {
+        text-decoration: none;
+    }
+
+        .literary-home a:focus-visible,
+        .literary-home input:focus-visible {
+            outline: 3px solid var(--brass);
+            outline-offset: 3px;
+        }
+
+/* ---------- HERO ---------- */
+.book-hero {
+    position: relative;
+    margin: 0 0 56px;
+    padding: 64px 28px;
+    text-align: center;
+    color: var(--paper);
+    background: radial-gradient(ellipse at 50% 0%, rgba(176,138,74,.28), transparent 60%), linear-gradient(160deg, var(--wine) 0%, var(--wine-deep) 100%);
+    border-radius: 6px;
+    overflow: hidden;
+}
+    /* double brass frame, like a book plate */
+    .book-hero::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid var(--brass);
+        border-radius: 3px;
+        pointer-events: none;
+    }
+
+    .book-hero::after {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border: 1px solid rgba(176,138,74,.35);
+        border-radius: 2px;
+        pointer-events: none;
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--brass-soft);
+    font-style: italic;
+    font-size: 16px;
+}
+
+.hero-content h1 {
+    margin: 0;
+    font-family: var(--serif-display);
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.12;
+    color: #fff8ea;
+}
+
+.hero-content p {
+    margin: 16px auto 28px;
+    max-width: 46ch;
+    color: #e9dcc4;
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 13px 34px;
+    border: 1px solid var(--brass);
+    border-radius: 2px;
+    background: var(--brass);
+    color: var(--wine-deep);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background .2s, color .2s;
+}
+
+    .hero-btn:hover {
+        background: transparent;
+        color: var(--brass-soft);
+    }
+
+/* ---------- HEADING ---------- */
+.catalog-section {
+    margin-bottom: 60px;
+}
+
+.catalog-heading {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.section-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--brass);
+    font-style: italic;
+    font-size: 15px;
+}
+
+.catalog-heading h2 {
+    margin: 0;
+    font-family: var(--serif-display);
+    font-size: clamp(38px, 5vw, 56px);
+    font-weight: 600;
+    color: var(--wine);
+    line-height: 1.1;
+}
+
+    .catalog-heading h2 span {
+        color: var(--brass);
+    }
+
+.catalog-heading::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 1px;
+    margin: 20px auto 0;
+    background: var(--brass);
+}
+
+.catalog-subtitle {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    font-style: italic;
+}
+
+/* ---------- TOOLBAR ---------- */
+.catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 0;
+    margin-bottom: 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.toolbar-label {
+    font-family: var(--serif-display);
+    font-size: 18px;
+    color: var(--wine);
+}
+
+#bookSearchContainer {
+    flex: 0 1 340px;
+}
+
+    #bookSearchContainer .dataTables_filter {
+        margin: 0;
+        float: none;
+        text-align: right;
+    }
+
+        #bookSearchContainer .dataTables_filter label {
+            display: block;
+            margin: 0;
+            font-size: 0;
+        }
+
+        #bookSearchContainer .dataTables_filter input {
+            width: 100%;
+            height: 44px;
+            margin: 0;
+            padding: 8px 16px;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            background: var(--card);
+            color: var(--ink);
+            font-family: var(--serif-body);
+            font-size: 15px;
+            box-shadow: inset 0 1px 2px rgba(60,40,20,.06);
+        }
+
+            #bookSearchContainer .dataTables_filter input::placeholder {
+                color: #a39485;
+                font-style: italic;
+                opacity: 1;
+            }
+
+            #bookSearchContainer .dataTables_filter input:focus {
+                border-color: var(--brass);
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(176,138,74,.2);
+            }
+
+/* ---------- CARD GRID (table → cards) ---------- */
+#productTable_wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+#productTable {
+    display: block;
+    width: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-collapse: separate !important;
+}
+
+    #productTable thead {
+        display: none;
+    }
+
+    #productTable tbody {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px 24px;
+    }
+
+        #productTable tbody tr {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            box-shadow: 0 1px 0 #fff inset, 0 6px 16px rgba(90,60,30,.08);
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+
+            #productTable tbody tr:hover {
+                transform: translateY(-5px);
+                border-color: var(--brass);
+                box-shadow: 0 16px 30px rgba(90,60,30,.16);
+            }
+
+        #productTable tbody td {
+            display: block;
+            width: 100% !important;
+            padding: 0 16px !important;
+            border: 0 !important;
+            background: transparent !important;
+            overflow-wrap: anywhere;
+        }
+
+            /* Cover area */
+            #productTable tbody td:first-child {
+                padding: 0 !important;
+            }
+
+    #productTable .book-image-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 270px;
+        padding: 22px;
+        background: radial-gradient(circle at 50% 40%, #fbf6ea 0%, var(--paper-deep) 100%);
+        border-bottom: 1px solid var(--line);
+    }
+
+    #productTable .book-cover {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 2px 4px 4px 2px;
+        box-shadow: -3px 4px 0 -1px rgba(0,0,0,.06), 6px 10px 18px rgba(60,35,15,.35);
+        transition: transform .35s;
+    }
+
+    #productTable tbody tr:hover .book-cover {
+        transform: scale(1.04) rotate(-1deg);
+    }
+
+    /* Discount ribbon */
+    #productTable .book-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+        padding: 4px 10px;
+        background: var(--wine);
+        color: #fff8ea;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 2px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+
+    /* Text */
+    #productTable tbody td:nth-child(2) {
+        padding-top: 16px !important;
+    }
+
+    #productTable .book-title {
+        display: -webkit-box;
+        min-height: 52px;
+        margin: 0;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        font-family: var(--serif-display);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--ink);
+    }
+
+    #productTable .book-author {
+        margin: 2px 0 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--muted);
+        font-style: italic;
+        font-size: 14px;
+    }
+
+    #productTable tbody td:nth-child(4) {
+        padding-top: 8px !important;
+    }
+
+    #productTable .sold-count {
+        color: var(--sage);
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    /* Prices */
+    #productTable tbody td:nth-child(5),
+    #productTable tbody td:nth-child(6) {
+        display: inline-block;
+        width: auto !important;
+    }
+
+    #productTable tbody td:nth-child(5) {
+        padding: 10px 6px 0 16px !important;
+    }
+
+    #productTable tbody td:nth-child(6) {
+        padding: 6px 16px 0 0 !important;
+    }
+
+    #productTable .old-price {
+        color: #a39485;
+        font-size: 13px;
+        text-decoration: line-through;
+    }
+
+    #productTable .current-price {
+        font-family: var(--serif-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--wine);
+    }
+
+    /* Button */
+    #productTable tbody td:last-child {
+        margin-top: auto;
+        padding: 14px 16px 18px !important;
+    }
+
+    #productTable .book-details-btn {
+        display: block;
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid var(--wine);
+        border-radius: 2px;
+        background: var(--wine);
+        color: #fff8ea;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background .2s, color .2s;
+    }
+
+        #productTable .book-details-btn:hover {
+            background: transparent;
+            color: var(--wine);
+        }
+
+/* ---------- INFO + PAGINATION ---------- */
+#productTable_wrapper .dataTables_info {
+    float: left;
+    padding-top: 28px;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 14px;
+}
+
+#productTable_wrapper .dataTables_paginate {
+    float: right;
+    padding-top: 20px;
+}
+
+    #productTable_wrapper .dataTables_paginate .paginate_button {
+        display: inline-block;
+        min-width: 38px;
+        margin: 0 3px !important;
+        padding: 7px 12px !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 2px !important;
+        background: var(--card) !important;
+        color: var(--wine) !important;
+        font-size: 14px;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: none !important;
+    }
+
+        #productTable_wrapper .dataTables_paginate .paginate_button:hover {
+            background: var(--paper-deep) !important;
+            border-color: var(--brass) !important;
+        }
+
+        #productTable_wrapper .dataTables_paginate .paginate_button.current,
+        #productTable_wrapper .dataTables_paginate .paginate_button.current:hover {
+            background: var(--wine) !important;
+            border-color: var(--wine) !important;
+            color: #fff8ea !important;
+        }
+
+        #productTable_wrapper .dataTables_paginate .paginate_button.disabled,
+        #productTable_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+            background: transparent !important;
+            color: #bcae9b !important;
+            border-color: var(--line) !important;
+            cursor: default;
+        }
+
+#productTable tbody td.dataTables_empty {
+    grid-column: 1 / -1;
+    padding: 48px 20px !important;
+    border: 1px dashed var(--line) !important;
+    background: var(--card) !important;
+    color: var(--muted);
+    text-align: center;
+    font-style: italic;
+}
+
+#productTable_wrapper::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+    #productTable tbody {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    #productTable tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 14px;
+    }
+
+    .book-hero {
+        padding: 48px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .catalog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    #bookSearchContainer {
+        flex-basis: auto;
+    }
+
+    #productTable .book-image-wrap {
+        height: 200px;
+        padding: 14px;
+    }
+
+    #productTable tbody td {
+        padding: 0 11px !important;
+    }
+
+        #productTable tbody td:nth-child(5) {
+            padding-left: 11px !important;
+        }
+
+    #productTable .book-title {
+        font-size: 15px;
+        min-height: 44px;
+    }
+
+    #productTable .current-price {
+        font-size: 18px;
+    }
+
+    #productTable .book-details-btn {
+        font-size: 13px;
+        padding: 9px 6px;
+    }
+
+    #productTable tbody td:last-child {
+        padding: 12px 11px 14px !important;
+    }
+
+    #productTable_wrapper .dataTables_info,
+    #productTable_wrapper .dataTables_paginate {
+        float: none;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    #productTable tbody {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .literary-home * {
+        transition: none !important;
+    }
+}
+
+/* helper classes you already had */
+.bg-brown {
+    background-color: #5a1f2b !important;
+}
+
+.text-brown {
+    color: #5a1f2b !important;
+}
+
+.btn-brown {
+    background-color: #5a1f2b;
+    border-color: #5a1f2b;
+    color: #fff;
+}
+
+    .btn-brown:hover {
+        background-color: #3f1520;
+        border-color: #3f1520;
+        color: #fff;
+    }

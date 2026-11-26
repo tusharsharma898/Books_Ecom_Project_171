@@ -1,82 +1,112 @@
 ﻿@model Books_Ecom_Project_171_Models.ShoppingCart
-<form method="post">
-    <div class="container backgroundWhite">
-        <div class="card">
-            <div class="card-header bg-light text-light ml-0 row container">
-                <div class="col-12 col-md-6">
-                    <h1 class="text-primary">@Model.Product.Title</h1>
-                    <p class="text-warning">by @Model.Product.Author</p>
+
+<section class="literary-home cart-details-page">
+    <form method="post">
+        <input type="hidden" asp-for="ProductId" />
+
+        <div class="cart-book-card">
+
+            <!-- Header -->
+            <div class="cart-book-header">
+                <div class="cart-heading-info">
+                    <span class="cart-eyebrow">Literary Lounge collection</span>
+                    <h1>@Model.Product.Title</h1>
+                    <p>Written by @Model.Product.Author</p>
                 </div>
-                <div class="col-12 col-md-6 text-md-right pt-4">
-                    <span class="badge badge-success pt-2" style="height:30px;">@Model.Product.CoverType.Name</span>
-                    <span class="badge badge-warning pt-2" style="height:30px;">@Model.Product.Category.Name</span>
+
+                <div class="cart-book-badges">
+                    <span class="cart-badge">@Model.Product.CoverType.Name</span>
+                    <span class="cart-badge cart-badge-light">@Model.Product.Category.Name</span>
                 </div>
             </div>
-            <div class="card-body">
-                <div class="container rounded p-2">
-                    <div class="row">
-                        <div class="col-8 col-lg-8">
 
-                            <div class="row pl-2">
-                                <h5 class="text-muted">ISBN : @Model.Product.ISBN</h5>
-                            </div>
-                            <div class="row pl-2">
-                                <h5 class="text-muted pb-2">List Price: <strike>$ @Model.Product.ListPrice</strike></h5>
-                            </div>
-                            <div class="row text-center pl-2">
-                                <div class="p-1 col-2 bg-secondary border-bottom">
-                                    <div>Quantity</div>
-                                </div>
-                                <div class="p-1 col-2 bg-secondary border-bottom">
-                                    <div>1-49</div>
-                                </div>
-                                <div class="p-1 col-2 bg-secondary border-bottom">
-                                    <div>50-99</div>
-                                </div>
-                                <div class="p-1 col-2 bg-secondary border-bottom">
-                                    <div>100+</div>
-                                </div>
-                            </div>
-                            <div class="row text-center pl-2" style="color:maroon; font-weight:bold">
-                                <div class="p-1 col-2 bg-secondary">
-                                    <div>Price</div>
-                                </div>
-                                <div class="p-1 col-2 bg-secondary">
-                                    <div>@Model.Price</div>
-                                </div>
-                                <div class="p-1 col-2 bg-secondary">
-                                    <div>@Model.Product.Price50</div>
-                                </div>
-                                <div class="p-1 col-2 bg-secondary">
-                                    <div>@Model.Product.Price100</div>
-                                </div>
-                            </div>
-                            <div class="row pl-2">
-                                <p class="text-secondary">@Model.Product.Description</p>
-                            </div>
-                            <div class="row pl-2">
-                                <div class="col-2 text-primary"><h4>Count</h4></div>
-                                <div class="col-10"><input asp-for="@Model.Count" class="form-control" /></div>
-                            </div>
+            <!-- Body -->
+            <div class="cart-book-body">
+
+                <div class="cart-book-info">
+                    <div class="cart-isbn">
+                        <span class="cart-label">ISBN</span>
+                        <span>@Model.Product.ISBN</span>
+                    </div>
+
+                    <div class="cart-list-price">
+                        <span class="cart-label">List price</span>
+                        <del>$@Model.Product.ListPrice.ToString("0.00")</del>
+                    </div>
+
+                    <div class="cart-pricing">
+                        <div class="cart-pricing-title">
+                            <span>Quantity pricing</span>
+                            <span class="cart-pricing-note">The more you buy, the less each copy costs</span>
                         </div>
-                        <div class="col-12 col-lg-3 offset-lg-1 text-center">
-                            <img src="@Model.Product.ImageUrl" width="100%" class="rounded" />
+
+                        <div class="cart-price-grid" id="priceGrid">
+                            <div class="cart-price-cell cart-price-heading">Quantity</div>
+                            <div class="cart-price-cell cart-price-heading">1–49</div>
+                            <div class="cart-price-cell cart-price-heading">50–99</div>
+                            <div class="cart-price-cell cart-price-heading">100+</div>
+
+                            <div class="cart-price-cell cart-price-label">Price</div>
+                            <div class="cart-price-cell" data-tier="1">$@Model.Price.ToString("0.00")</div>
+                            <div class="cart-price-cell" data-tier="50">$@Model.Product.Price50.ToString("0.00")</div>
+                            <div class="cart-price-cell" data-tier="100">$@Model.Product.Price100.ToString("0.00")</div>
                         </div>
                     </div>
+
+                    <div class="cart-description">
+                        <h3>About this book</h3>
+                        <p>@Model.Product.Description</p>
+                    </div>
+
+                    <div class="cart-quantity">
+                        <label asp-for="Count">Quantity</label>
+                        <input asp-for="Count" type="number" min="1" class="form-control cart-count-input" />
+                        <span asp-validation-for="Count" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="cart-book-image-column">
+                    <div class="cart-book-image-wrap">
+                        <img src="@Model.Product.ImageUrl"
+                             alt="Cover of @Model.Product.Title"
+                             class="cart-book-image" />
+                    </div>
+                    <p class="cart-image-caption">A wonderful addition to your bookshelf.</p>
                 </div>
             </div>
-            <div class="card-footer">
-                <div class="row">
-                    <div class="col-12 col-md-6 pb-1">
-                        <a asp-action="Index" class="btn btn-success form-control  btn-square btn-lg" style="height:50px;">Back to List</a>
-                    </div>
-                    <div class="col-12 col-md-6 pb-1">
 
-                        <button type="submit" value="Add to Cart" class="btn btn-primary btn-square btn-lg form-control" style="height:50px;">Add to Cart</button>
-
-                    </div>
-                </div>
+            <!-- Footer -->
+            <div class="cart-book-footer">
+                <a asp-action="Index" class="cart-action-btn cart-back-btn">
+                    <span aria-hidden="true">&larr;</span> Back to collection
+                </a>
+                <button type="submit" class="cart-action-btn cart-add-btn">
+                    Add to cart <span aria-hidden="true">&rarr;</span>
+                </button>
             </div>
+
         </div>
-    </div>
-</form>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Highlight the price tier that matches the quantity entered
+        (function () {
+            var input = document.getElementById('Count');
+            var cells = document.querySelectorAll('#priceGrid [data-tier]');
+            if (!input || !cells.length) return;
+
+            function update() {
+                var n = parseInt(input.value, 10) || 1;
+                var tier = n >= 100 ? 100 : n >= 50 ? 50 : 1;
+                cells.forEach(function (c) {
+                    c.classList.toggle('is-active', parseInt(c.dataset.tier, 10) === tier);
+                });
+            }
+            input.addEventListener('input', update);
+            update();
+        })();
+    </script>
+}

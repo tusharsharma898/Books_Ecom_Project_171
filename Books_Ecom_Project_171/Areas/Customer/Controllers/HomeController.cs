@@ -1,6 +1,7 @@
 using Books_Ecom_Project_171_DataAccess.Repository.IRepository;
 using Books_Ecom_Project_171_Models;
 using Books_Ecom_Project_171_Models.ViewModel;
+using Books_Ecom_Project_171_Utility;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -18,8 +19,23 @@ namespace Books_Ecom_Project_171.Areas.Customer.Controllers
         }
         public IActionResult Index()
         {
-            var productInDb = _unitOfWork.Product.GetAll();
-            return View(productInDb);
+            var claimIdentity = (ClaimsIdentity)User.Identity;
+            var claim = claimIdentity.FindFirst(ClaimTypes.NameIdentifier);
+            if(claim != null)
+            {
+                var count = _unitOfWork.ShoppingCart.GetAll(sc => sc.ApplicationUserId == claim.Value).ToList().Count;
+                HttpContext.Session.SetInt32(SD.Ss_CartSessionCount, count);
+            }
+            var orderDetails = _unitOfWork.OrderDetail.GetAll().ToList();
+
+            ProductDisplayVM productDetailVM = new ProductDisplayVM()
+            {
+                Product = _unitOfWork.Product.GetAll()
+                    .OrderByDescending(p => orderDetails.Where(od => od.productId == p.Id).Sum(od => od.Count)).ToList(),
+                    OrderDetails = orderDetails
+            };
+
+            return View(productDetailVM);
         }
 
         public IActionResult Privacy()
@@ -34,6 +50,13 @@ namespace Books_Ecom_Project_171.Areas.Customer.Controllers
         }
         public IActionResult Details(int id)
         {
+            var claimIdentity = (ClaimsIdentity)User.Identity;
+            var claim = claimIdentity.FindFirst(ClaimTypes.NameIdentifier);
+            if (claim != null)
+            {
+                var count = _unitOfWork.ShoppingCart.GetAll(sc => sc.ApplicationUserId == claim.Value).ToList().Count;
+                HttpContext.Session.SetInt32(SD.Ss_CartSessionCount, count);
+            }
             var productInDb = _unitOfWork.Product.FirstOrDefault(x => x.Id == id, includeproperties: "Category,CoverType");
             if (productInDb == null) return NotFound();
             var shoppingCart = new ShoppingCart()
@@ -52,6 +75,7 @@ namespace Books_Ecom_Project_171.Areas.Customer.Controllers
             {
                 var claimsIdentity = (ClaimsIdentity)User.Identity;
                 var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
+                if (claim == null) return NotFound();
                 shoppingCart.ApplicationUserId = claim.Value;
                 var cartFromDb = _unitOfWork.ShoppingCart.FirstOrDefault(
                     x => x.ApplicationUserId == claim.Value && x.ProductId == shoppingCart.ProductId);
@@ -77,7 +101,7 @@ namespace Books_Ecom_Project_171.Areas.Customer.Controllers
                     Product = productInDb,
                     ProductId = shoppingCart.ProductId
                 };
-                return RedirectToAction(nameof(Index));
+                return View(shoppingCartEdit);
             }
         }
     }

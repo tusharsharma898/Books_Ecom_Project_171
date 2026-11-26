@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using Books_Ecom_Project_171_Models;
+using Books_Ecom_Project_171_Utility;
 
 namespace Books_Ecom_Project_171.Areas.Identity.Pages.Account;
 
@@ -25,6 +26,7 @@ public class LogoutModel : PageModel
 
     public async Task<IActionResult> OnPost(string? returnUrl = null)
     {
+        HttpContext.Session.SetInt32(SD.Ss_CartSessionCount, 0);
         await _signInManager.SignOutAsync();
         _logger.LogInformation("User logged out.");
         if (returnUrl != null)
